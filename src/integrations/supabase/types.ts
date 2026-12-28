@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -27,6 +27,7 @@ export type Database = {
           phone: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           business_name: string
           business_type?: string | null
@@ -80,6 +81,7 @@ export type Database = {
           status: string
           tracking_code: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_rider_id?: string | null
           confirmed_at?: string | null
@@ -152,6 +154,7 @@ export type Database = {
           signed_in_at: string | null
           slot: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -179,6 +182,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -199,7 +203,7 @@ export type Database = {
     }
     Functions: {
       assign_next_rider: { Args: { _quote_id: string }; Returns: string }
-      claim_first_admin: { Args: never; Returns: boolean }
+      claim_first_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       confirm_quote: { Args: { _id: string }; Returns: string }
       customer_history: {
         Args: { _phone: string }
@@ -212,7 +216,10 @@ export type Database = {
           total_spent: number
         }[]
       }
-      generate_tracking_code: { Args: never; Returns: string }
+      generate_tracking_code: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
